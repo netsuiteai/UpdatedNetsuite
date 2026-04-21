@@ -13,7 +13,6 @@ const anthropic = new Anthropic({
 // Import Anthropic tools
 const { netsuiteTools, callYourNetSuiteAPI } = require('./anthropicTools');
 
-// Import helpers from split routes
 const {
   fetchAllInventoryItemIds,
   fetchInventoryItemById,
