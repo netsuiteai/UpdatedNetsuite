@@ -1,0 +1,41 @@
+{
+  "name": "netsuite-chatbot-demo",
+  "version": "1.0.0",
+  "description": "Chatbot for fetching NetSuite inventory data",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "netsuite",
+    "chatbot",
+    "inventory"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
+    "axios": "^1.12.2",
+    "axios-cookiejar-support": "^6.0.5",
+    "bcrypt": "^6.0.0",
+    "chartjs-node-canvas": "^5.0.0",
+    "chartjs-plugin-datalabels": "^2.2.0",
+    "cohere-ai": "^7.20.0",
+    "cookie-parser": "^1.4.7",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "markdown-it": "^14.1.0",
+    "node-fetch": "^2.7.0",
+    "oauth-1.0a": "^2.2.6",
+    "pg": "^8.16.3",
+    "string-similarity": "^4.0.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Table</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .table-container {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <h1>Customer Data</h1>
+    <div class="table-container">
+    <table id="customerTable">
+        <thead>
+            <tr>
+                <th>Customer ID</th>
+                <th>Entity ID</th>
+                <th>Company Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Default Address</th>
+                <th>Subsidiary</th>
+                <th>Status</th>
+                <th>Currency</th>
+                <th>Custom Form</th>
+                <th>Overdue Balance</th>
+                <th>Consol Days Overdue</th>
+                <th>Date Created</th>
+                <th>Last Modified Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>CUST001</td>
+                <td>ABC Corp</td>
+                <td>contact@abc.com</td>
+                <td>123-456-7890</td>
+                <td>123 Main St, City, State 12345</td>
+                <td>Subsidiary A</td>
+                <td>Active</td>
+                <td>USD</td>
+                <td>Standard</td>
+                <td>500.00</td>
+                <td>30</td>
+                <td>2023-01-01</td>
+                <td>2023-10-01</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>CUST002</td>
+                <td>XYZ Ltd</td>
+                <td>info@xyz.com</td>
+                <td>987-654-3210</td>
+                <td>456 Elm St, City, State 67890</td>
+                <td>Subsidiary B</td>
+                <td>Active</td>
+                <td>USD</td>
+                <td>Standard</td>
+                <td>0.00</td>
+                <td>0</td>
+                <td>2023-02-01</td>
+                <td>2023-09-15</td>
+            </tr>
+            <!-- Add more rows as needed -->
+        </tbody>
+    </table>
+    </div>
+    <br>
+    <button onclick="downloadExcel()">Download as Excel</button>
+
+    <script>
+        function downloadExcel() {
+            const table = document.getElementById('customerTable');
+            const wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+            XLSX.writeFile(wb, 'customers.xlsx');
+        }
+    </script>
+</body>
+</html>

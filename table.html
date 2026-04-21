@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO Table</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid #333;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .completed {
+            background-color: #d4edda;
+        }
+        .pending {
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+    <h1>TODO List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Task</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="completed">
+                <td>Completed</td>
+                <td>Modify router.get('/', ...) in routes/WorkOrder.js to use querySuiteQLDirect with the SuiteQL query for fetching all work orders</td>
+            </tr>
+            <tr class="completed">
+                <td>Completed</td>
+                <td>Verify the endpoint returns the expected response format</td>
+            </tr>
+            <tr class="completed">
+                <td>Completed</td>
+                <td>Add routes for customer details based on overdue balance queries (gt, lt, eq)</td>
+            </tr>
+            <tr class="completed">
+                <td>Completed</td>
+                <td>Update customerToRowObj and customersToHtmlTable to include overdueBalance column</td>
+            </tr>
+            <tr class="completed">
+                <td>Completed</td>
+                <td>Update export functions to include overdueBalance in XLSX and CSV</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
