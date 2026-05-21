@@ -851,7 +851,6 @@ const rows = [];
             re: /\b(currency|billed\s+in\s+which\s+currency)\b/i,
             get: () => data.currency?.refName ? `💰 The currency of customer ${data.companyName ?? customerId} is: ${data.currency.refName}.` : '-'
           },
-          // CUSTOM FORM / FORM TYPE
           {
             re: /\b(custom\s*form|form\s*type)\b/i,
             get: () => data.customForm?.refName ? `📝 The custom form of customer ${data.companyName ?? customerId} is: ${data.customForm.refName}.` : '-'
