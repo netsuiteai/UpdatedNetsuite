@@ -14,7 +14,66 @@ const chartJSNodeCanvas = new ChartJSNodeCanvas({ width, height, backgroundColou
 const allItemsCache = Object.create(null);
 
 // ---------- Internal helpers (exported at bottom) ----------
+
+async function searchInventoryItems(query) {
+  // For tool-calling, don't treat empty string as "list everything".
+  // Claude may send query:"<text>" and we want a normal filtered search.
+  if (!query || query.trim() === '') {
+    return [];
+  }
+
+  const url = `https://${process.env.ACCOUNT_ID_URL.toLowerCase()}.suitetalk.api.netsuite.com/services/rest/query/v1/suiteql`;
+  const headers = {
+    ...getAuthHeader(url, 'POST'),
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+  const suiteQL = `
+    SELECT id, itemid, displayname, cost, baseunit, costingmethod, unitsType
+    FROM inventoryitem 
+    WHERE UPPER(itemid) LIKE UPPER('%${query.replace(/'/g, "''")}%') 
+       OR UPPER(displayname) LIKE UPPER('%${query.replace(/'/g, "''")}%')
+    ORDER BY itemid 
+    LIMIT 50
+  `;
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ q: suiteQL })
+  });
+  const data = await resp.json();
+  console.log('[API] SuiteQL search response:', JSON.stringify(data, null, 2));
+  if (!resp.ok) {
+    throw new Error(`Search failed: ${JSON.stringify(data)}`);
+  }
+  return (data.items || []).map(item => ({
+    id: item.id,
+    itemId: item.itemid,
+    displayName: item.displayname,
+    cost: item.cost,
+    baseUnit: item.baseunit,
+    costingMethod: { refName: item.costingmethod },
+    unitsType: { refName: item.unitstype },
+    // Stub other fields for toItemRowObj
+    costEstimateType: null,
+    consumptionUnit: null,
+    purchaseUnit: null,
+    saleUnit: null,
+    stockUnit: null,
+    createdDate: null,
+    department: null,
+    incomeAccount: null,
+    assetAccount: null,
+    class: null,
+    subsidiary: null,
+    purchaseDescription: null,
+    locations: { links: [] }
+  }));
+}
+
 async function fetchAllInventoryItemIds() {
+  // For search fallback to all IDs
+
   const url = `https://${process.env.ACCOUNT_ID_URL.toLowerCase()}.suitetalk.api.netsuite.com/services/rest/record/v1/inventoryitem/`;
   const headers = {
     ...getAuthHeader(url, 'GET'),
@@ -179,7 +238,13 @@ router.get('/inventory/items', async (req, res) => {
     const value = parseFloat(rawValue.replace(/[^0-9.-]/g, ''));
     const doFilter = (op === 'gt' || op === 'lt') && Number.isFinite(value);
 
-    const ids = await fetchAllInventoryItemIds();
+    let ids;
+    const searchQuery = (req.query.q || '').trim();
+    if (searchQuery) {
+      ids = await searchInventoryItems(searchQuery);
+    } else {
+      ids = await fetchAllInventoryItemIds();
+    }
 
     const rows = [];
     const errors = [];
@@ -257,4 +322,7 @@ module.exports = {
   itemsToHtmlTable,
   toItemRowObj,
   parseCost,
+  // NOTE: exported for Anthropic tool-calling
+  searchInventoryItems,
 };
+

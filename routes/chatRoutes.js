@@ -194,13 +194,13 @@ Always be friendly, concise, helpful. Use emojis, numbered lists, but NO table f
             tools: netsuiteTools,
             messages: [
               { role: "user", content: message },
-{ role: "assistant", content: [{ type: "tool_use", id: toolCall.id, name: toolCall.name, input: toolCall.input }] },
+              { role: "assistant", content: [{ type: "tool_use", id: toolCall.id, name: toolCall.name, input: toolCall.input }] },
               {
                 role: "user",
                 content: [{
                   type: "tool_result",
                   tool_use_id: toolCall.id,
-                  content: JSON.stringify(netsuiteResult)
+                  content: [{ type: "text", text: JSON.stringify(netsuiteResult) }]
                 }]
               }
             ]
